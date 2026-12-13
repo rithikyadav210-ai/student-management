@@ -5,6 +5,7 @@ import Product from "./pages/product";
 import products from "./components/products";
 import { Link, Routes, Route } from "react-router-dom";
 import { useCart } from "./components/cartcontext";
+import Navbar from "./pages/navbar";
 import "./App.css";
 
 function App() {
@@ -75,6 +76,7 @@ function App() {
 
   return (
     <main className="app">
+      <Navbar />
       <h1>Shopping Store</h1>
       <section className="sections">
         <nav>
