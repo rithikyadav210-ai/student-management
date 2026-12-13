@@ -75,34 +75,34 @@ function App() {
   );
 
   return (
-    <main className="app">
-      <Navbar />
-      <h1>Shopping Store</h1>
-      <section className="sections">
-        <nav>
-          <Link to="/">Home</Link>
-          <Link to="/product">Products</Link>
-          <Link to="/cart">Cart ({itemCount})</Link>
-        </nav>
-        <Routes>
-          <Route path="/" element={productPage} />
-          <Route path="/product" element={productPage} />
-          <Route
-            path="/cart"
-            element={
-              <Cart
-                cart={cart}
-                itemCount={itemCount}
-                totalPrice={totalPrice}
-                removeFromCart={removeFromCart}
-              />
-            }
-          />
-          
-        </Routes>
-      </section>
-    </main>
-  );
+    
+  <main className="app">
+    <Navbar />
+
+    <h1>Shopping Store</h1>
+
+    <section className="sections">
+      <Routes>
+        <Route path="/" element={productPage} />
+
+        <Route path="/products" element={productPage} />
+
+        <Route
+          path="/cart"
+          element={
+            <Cart
+              cart={cart}
+              itemCount={itemCount}
+              totalPrice={totalPrice}
+              removeFromCart={removeFromCart}
+            />
+          }
+        />
+      </Routes>
+    </section>
+  </main>
+);
+  
 }
 
 export default App;
