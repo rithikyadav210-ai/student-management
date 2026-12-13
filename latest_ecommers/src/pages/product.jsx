@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import ProductsCard from "../components/productsCard";
 import { useCart } from "../components/cartcontext";
@@ -9,26 +10,29 @@ function Products() {
 
   const { addToCart } = useCart();
 
-  useEffect(() => {
-    async function fetchProducts() {
-      try {
-        const response = await fetch(
-          "https://dummyjson.com/products?limit=12"
-        );
+  async function fetchProducts() {
+    setLoading(true);
+    setError("");
 
-        if (!response.ok) {
-          throw new Error("Failed to load products");
-        }
+    try {
+      const response = await fetch(
+        "https://dummyjson.com/products?limit=12"
+      );
 
-        const data = await response.json();
-        setProducts(data.products);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
+      if (!response.ok) {
+        throw new Error("Failed to load products");
       }
-    }
 
+      const data = await response.json();
+      setProducts(data.products);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
     fetchProducts();
   }, []);
 
@@ -37,12 +41,18 @@ function Products() {
   }
 
   if (error) {
-    return <p>{error}</p>;
+    return (
+      <div>
+        <p>{error}</p>
+        <button onClick={fetchProducts}>Retry</button>
+      </div>
+    );
   }
 
   return (
     <section className="cartproducts">
       <h1>Our Products</h1>
+
       {products.map((product) => {
         const cartProduct = {
           id: product.id,
