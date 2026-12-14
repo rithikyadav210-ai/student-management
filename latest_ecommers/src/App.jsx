@@ -7,7 +7,7 @@ import { Link, Routes, Route } from "react-router-dom";
 import { useCart } from "./components/cartcontext";
 import Navbar from "./pages/navbar";
 import "./App.css";
-
+import Greet from "./moiunting";
 function App() {
   const {
     cart,
@@ -77,6 +77,7 @@ function App() {
   return (
     
   <main className="app">
+  <Greet />
     <Navbar />
 
     <h1>Shopping Store</h1>
